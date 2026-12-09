@@ -1,258 +1,123 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edzésnapló Teszt</title>
-  <style>
-    body { background: #0f172a; color: #f8fafc; font-family: sans-serif; padding: 16px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-top: 12px; }
-    h1 { color: #38bdf8; font-size: 1.1rem; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Upper/Lower Edzésnapló</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f172a;color:#f8fafc;padding:12px 12px 84px}
+h1{font-size:1rem;margin:0 0 10px;color:#38bdf8}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+button,select,input{background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px;font-size:.85rem}
+button.active{background:#0284c7;border-color:#38bdf8;font-weight:700}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:12px;margin-bottom:10px}
+.card.up{border-color:#22c55e}
+.set{display:grid;grid-template-columns:56px 1fr 1fr 36px;gap:6px;align-items:center;margin-top:8px}
+.set input{width:100%;box-sizing:border-box;text-align:center}
+.ok.on{background:#22c55e;color:#052e16;font-weight:700}
+.muted{color:#94a3b8;font-size:.78rem}
+.green{color:#4ade80;font-size:.78rem;font-weight:700;margin-top:6px}
+.bar{position:fixed;left:10px;right:10px;bottom:10px;background:#020617;border:1px solid #38bdf8;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+</style>
 </head>
 <body>
-  <h1>💪 Upper / Lower Teszt</h1>
-  <div id="out">Indítás...</div>
-  <script>
-    document.getElementById("out").innerHTML =
-      '<div class="card"><strong>Hétfő: Upper 1</strong><br>Barbell Bench Press — 2 × 6–8 (+2.5 kg)</div>';
-  </script>
+<h1>💪 Upper / Lower Edzésnapló</h1>
+<div class="row">
+  <select id="wk"></select>
+  <button id="t_hetfo" onclick="setDay('hetfo')">Hétfő</button>
+  <button id="t_kedd" onclick="setDay('kedd')">Kedd</button>
+  <button id="t_csut" onclick="setDay('csut')">Csüt.</button>
+  <button id="t_pent" onclick="setDay('pent')">Péntek</button>
+</div>
+<div id="app"></div>
+<div class="bar">
+  <span id="tm" style="font-weight:700;color:#38bdf8">02:00</span>
+  <div class="row" style="margin:0">
+    <button onclick="runT(90)">1:30</button>
+    <button onclick="runT(120)">2:00</button>
+    <button onclick="runT(180)">3:00</button>
+  </div>
+</div>
+<script>
+const PLAN={
+  hetfo:{name:"Hétfő – Upper 1",ex:[
+    {id:"h1",n:"Barbell Bench Press",s:2,min:6,max:8,step:2.5},
+    {id:"h2",n:"Lat Pulldowns",s:2,min:8,max:12,step:5},
+    {id:"h3",n:"Chest-Supported DB Row",s:2,min:6,max:8,step:2},
+    {id:"h4",n:"Dumbbell Flyes",s:3,min:10,max:12,step:2},
+    {id:"h5",n:"Overhead DB Press",s:2,min:6,max:8,step:2},
+    {id:"h6",n:"Incline DB Curls",s:3,min:8,max:10,step:2},
+    {id:"h7",n:"Bicepsz Masina",s:3,min:8,max:12,step:5},
+    {id:"h8",n:"JM Press",s:3,min:6,max:8,step:2.5}
+  ]},
+  kedd:{name:"Kedd – Lower",ex:[
+    {id:"k1",n:"Barbell Squat",s:2,min:6,max:8,step:5},
+    {id:"k2",n:"Romanian Deadlift",s:2,min:6,max:8,step:5},
+    {id:"k3",n:"Bulgarian Split Squat",s:2,min:6,max:8,step:2},
+    {id:"k4",n:"Goblet Squat",s:2,min:10,max:12,step:2},
+    {id:"k5",n:"DB Hamstring Curl",s:2,min:10,max:12,step:2},
+    {id:"k6",n:"Standing Calf Raise",s:3,min:10,max:15,step:5}
+  ]},
+  csut:{name:"Csütörtök – Upper 2",ex:[
+    {id:"c1",n:"Incline DB Bench Press",s:2,min:6,max:8,step:2},
+    {id:"c2",n:"Chest Press Masina",s:2,min:8,max:12,step:5},
+    {id:"c3",n:"Seated Cable Row",s:2,min:8,max:12,step:5},
+    {id:"c4",n:"Seated DB Shoulder Press",s:2,min:8,max:10,step:2},
+    {id:"c5",n:"Cable Lateral Raise",s:3,min:10,max:15,step:5},
+    {id:"c6",n:"Hammer Curls",s:3,min:8,max:10,step:2},
+    {id:"c7",n:"Overhead Cable Tricep Ext.",s:3,min:8,max:12,step:5}
+  ]},
+  pent:{name:"Péntek – Upper 3",ex:[
+    {id:"p1",n:"Alsó Csigás Crossover",s:2,min:8,max:12,step:5},
+    {id:"p2",n:"Cable Pullovers",s:2,min:8,max:12,step:5},
+    {id:"p3",n:"Cable Lateral Raise",s:3,min:10,max:15,step:5},
+    {id:"p4",n:"Cable Rope Curls",s:3,min:8,max:12,step:5},
+    {id:"p5",n:"Triceps Pushdowns",s:3,min:8,max:12,step:5}
+  ]}
+};
+let db={w:1,d:"hetfo",logs:{}};
+try{const r=localStorage.getItem("ul_short_v1");if(r)db=Object.assign(db,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem("ul_short_v1",JSON.stringify(db));}catch(e){}}
+function getSets(ex){
+  db.logs[db.w]=db.logs[db.w]||{};
+  db.logs[db.w][ex.id]=db.logs[db.w][ex.id]||Array.from({length:ex.s},()=>({w:"",r:"",ok:0}));
+  return db.logs[db.w][ex.id];
+}
+function upd(id,i,k,v){
+  const ex=PLAN[db.d].ex.find(x=>x.id===id);
+  getSets(ex)[i][k]=v; save(); render();
+}
+function setDay(d){db.d=d;save();render();}
+function render(){
+  ["hetfo","kedd","csut","pent"].forEach(k=>document.getElementById("t_"+k).classList.toggle("active",db.d===k));
+  const day=PLAN[db.d];
+  let h=`<div class="card"><strong style="color:#38bdf8">${day.name}</strong> <span class="muted">(${db.w}. hét)</span></div>`;
+  day.ex.forEach(ex=>{
+    const sets=getSets(ex);
+    const ready=ex.step>0 && sets.every(s=>Number(s.w)>0 && Number(s.r)>=ex.max);
+    h+=`<div class="card ${ready?"up":""}"><div><strong>${ex.n}</strong> <span class="muted">• ${ex.s}×${ex.min}–${ex.max} (+${ex.step} kg)</span></div>`;
+    sets.forEach((s,i)=>{
+      h+=`<div class="set"><span class="muted">${i+1}. szett</span>
+        <input type="number" step="0.5" placeholder="kg" value="${s.w}" onchange="upd('${ex.id}',${i},'w',this.value)">
+        <input type="number" placeholder="rep" value="${s.r}" onchange="upd('${ex.id}',${i},'r',this.value)">
+        <button class="ok ${s.ok?"on":""}" onclick="upd('${ex.id}',${i},'ok',${s.ok?0:1});if(!${s.ok})runT(120)">✓</button></div>`;
+    });
+    if(ready)h+=`<div class="green">🚀 Emelj +${ex.step} kg-ot legközelebb (${ex.min} rep)!</div>`;
+    h+=`</div>`;
+  });
+  document.getElementById("app").innerHTML=h;
+}
+let iv=null,rem=120;
+function showT(){const m=String(Math.floor(rem/60)).padStart(2,"0"),s=String(rem%60).padStart(2,"0");document.getElementById("tm").textContent=m+":"+s;}
+function runT(sec){clearInterval(iv);rem=sec;showT();iv=setInterval(()=>{rem--;showT();if(rem<=0){clearInterval(iv);document.getElementById("tm").textContent="MEHET!";}},1000);}
+const wk=document.getElementById("wk");
+for(let i=1;i<=12;i++){const o=document.createElement("option");o.value=i;o.textContent=i+". hét";if(i===db.w)o.selected=true;wk.appendChild(o);}
+wk.onchange=e=>{db.w=Number(e.target.value);save();render();};
+render();
+</script>
 </body>
 </html>
-heckin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; }
-    .checkin-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
-    .checkin-box label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
-    .checkin-box input {
-      width: 100%;
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .pr-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    .pr-table th, .pr-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-    .pr-table th { color: var(--muted); }
-    .pr-table td:last-child, .pr-table th:last-child { text-align: right; }
-
-    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .action-btn {
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .action-btn.primary { background: var(--accent-dark); border-color: var(--accent); }
-    .action-btn.danger { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.8);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 300;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      width: 100%;
-      max-width: 440px;
-    }
-    .modal-card h3 { color: var(--accent); margin-bottom: 12px; font-size: 1rem; }
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
-    .form-group input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 7px;
-      font-size: 0.88rem;
-    }
-    .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-    .timer-bar {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 696px;
-      background: #0f172a;
-      border: 1px solid var(--accent);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 200;
-    }
-    .timer-display { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
-    .timer-btns { display: flex; gap: 6px; }
-    .timer-btns button {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 9px;
-      border-radius: 7px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .err-box {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--red);
-      color: #fecaca;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="header-top">
-    <h1>💪 Upper / Lower Ultimate</h1>
-    <div class="header-controls">
-      <div class="unit-toggle">
-        <button class="unit-btn" id="unitBtn" onclick="toggleUnit()">kg</button>
-      </div>
-      <div class="week-selector">
-        <label for="weekSelect">Hét:</label>
-        <select id="weekSelect"></select>
-      </div>
-    </div>
-  </div>
-  <div class="day-tabs" id="dayTabs"></div>
-</header>
-
-<main id="appMain">Betöltés...</main>
-
-<div class="modal-backdrop" id="exModal">
-  <div class="modal-card">
-    <h3 id="modalTitle">Gyakorlat szerkesztése</h3>
-    <input type="hidden" id="editExId" />
-    <div class="form-group">
-      <label>Blokk neve</label>
-      <input type="text" id="editExBlock" />
-    </div>
-    <div class="form-group">
-      <label>Gyakorlat neve</label>
-      <input type="text" id="editExName" />
-    </div>
-    <div class="form-group">
-      <label>Fókusz / Megjegyzés</label>
-      <input type="text" id="editExFocus" />
-    </div>
-    <div class="form-row-3">
-      <div class="form-group">
-        <label>Sorozat (db)</label>
-        <input type="number" id="editExSets" min="1" max="10" value="3" />
-      </div>
-      <div class="form-group">
-        <label>Min Rep</label>
-        <input type="number" id="editExMinRep" min="1" max="50" value="8" />
-      </div>
-      <div class="form-group">
-        <label>Max Rep</label>
-        <input type="number" id="editExMaxRep" min="1" max="100" value="12" />
-      </div>
-    </div>
-    <div class="form-group">
-      <label>Súlyemelés lépcső (kg)</label>
-      <input type="number" step="0.25" id="editExStep" value="5.0" />
-    </div>
-    <div class="btn-group" style="justify-content: flex-end;">
-      <button class="action-btn" onclick="closeExModal()">Mégse</button>
-      <button class="action-btn primary" onclick="saveExModal()">Mentés</button>
-    </div>
-  </div>
-</div>
-
-<div class="timer-bar">
-  <div>
-    <div style="font-size:0.68rem; color:var(--muted);">PIHENŐIDŐ STOPPER</div>
-    <div class="timer-display" id="timerDisplay">02:00</div>
-  </div>
-  <div class="timer-btns">
-    <button onclick="startTimer(90)">1:30</button>
-    <button onclick="startTimer(120)">2:00</button>
-    <button onclick="startTimer(180)">3:00</button>
-    <button onclick="resetTimer()" style="color:var(--red);">Stop</button>
-  </div>
-</div>
-
-<script>
-function showFatalError(msg) {
-  const m = document.getElementById("appMain");
-  if (m) {
-    m.innerHTML = '<div class="err-box">Hiba az alkalmazás indításakor:\n' + String(msg) + '</div>';
-  }
-}
-
-window.addEventListener("error", function (ev) {
-  showFatalError((ev.message || "Ismeretlen hiba") + (ev.lineno ? " (sor: " + ev.lineno + ")" : ""));
-});
-
-const DEFAULT_WORKOUT_PLAN = {
-  hetfo: {
-    tab: "Hétfő",
-    title: "Hétfő: Upper 1",
-    subtitle: "Mell, Hát & Bicepsz",
-    exercises: [
-      { id: "h1", block: "Főblokk", name: "Barbell Bench Press", focus: "Mell alap (+2.5 kg lépcső)", sets: 2, minRep: 6, maxRep: 8, step: 2.5 },
-      { id: "h2", block: "Főblokk", name: "Lat Pulldowns", focus: "Hát szélesség (+5 kg)", sets: 2, minRep: 8, maxRep: 12, step: 5.0 },
-      { id: "h3", block: "Főblokk", name: "Chest-Supported Dumbbell Row", focus: "Hát vastagság", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
-      { id: "h4", block: "Főblokk", name: "Tárogató (Dumbbell Flyes)", focus: "Mell tárogatás", sets: 3, minRep: 10, maxRep: 12, step: 2.0 },
-      { id: "h5", block: "Főblokk", name: "Overhead Dumbbell Press", focus: "Váll nyomás", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
-      { id: "h6", block: "Bicepsz & Tricepsz", name: "Incline Dumbbell Curls", focus: "Bicepsz hosszú fej", sets: 3, minRep: 8, maxRep: 10, step: 2.0 },
-      { id: "h7", block: "Bicepsz & Tricepsz", name: "Bicepsz Masina", focus: "Bicepsz rövid fej (+5 kg)", sets: 3, minRep: 8, maxRep: 12, step: 5.0 },
-      { id: "h8", block: "Bicepsz & Tricepsz", name: "JM Press", focus: "Tricepsz", sets: 3, minRep: 6, maxRep: 8, step: 2.5 },
-      { id: "h9", block: "Has-Blokk", name: "Ab Cable Crunches", focus: "Has felső (+5 kg)", sets: 3, minRep: 10, maxRep: 15, step: 5.0 },
-      { id: "h10", block: "Has-Blokk", name: "Lábemelés levegőben", focus: "Has alsó", sets: 3, minRep: 12, maxRep: 15, step: 0 },
-      { id: "h11", block: "Has-Blokk", name: "Ab Wheel Rollouts", focus: "Core", sets: 3, minRep: 10, maxRep: 12, step: 0 },
-      { id: "h12", block: "Has-Blokk", name: "Deadhang", focus: "Fogáserő", sets: 2, minRep: 30, maxRep: 45, step: 0 }
-    ]
-  },
-  kedd: {
-    tab: "Kedd",
-    title: "Kedd: Lower (Láb Nap)",
-    subtitle: "Kvadricepsz, Combhajlító, Vádli & Alkar",
-    exercises: [
-      { id: "k1", block: "Láb Főblokk", name: "Barbell Back Squat", focus: "Kvadricepsz", sets: 2, minRep: 6, maxRep: 8, step: 5.0 },
-      { id: "k2", block: "Láb Főblokk", name: "Romanian Deadlifts (RDLs)", focus: "Combhajlító / Farizom", sets: 2, minRep: 6, maxRep: 8, step: 5.0 },
-      { id: "k3", block: "Láb Főblokk", name: "Bulgarian Split Squats", focus: "Egykezes láb", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
-      { id: "k4", block: "Láb Kiegészítő", name: "Heel-Elevated Goblet Squats", focus: "Kvadricepsz", sets: 2, minRep: 10, maxRep: 12, step: 2.0 },
-      { id: "k5", block: "Láb Kiegészítő", name: "Dumbbell Hamstring Curls", focus: "Combhajlító", sets: 2, minRep: 10, maxRep: 12, step: 2.0 },
-      { id: "k6", block: "Láb Kiegészítő", name: "Standing Calf Raises", focus: "Vádli (+5 kg)", sets: 3, minRep: 10, maxRep: 15, step: 5.0 },
-      { id: "k7", block: "Láb Kiegészítő", name: "Köteles Hammer Curls", focus: "Alkar (+5 kg)", sets: 2, minRep: 8, maxRep: 12, step: 5.0 }
-    ]
-  },
-  csutortok: {
-    tab: "Csüt.",
-    title: "Csütörtök: Upper 2",
-    subtitle: "Mell, Hát, Váll & Bicepsz",
-    exercises: [
-      { id: "cs1", block: "Főblokk", name: "Incline Dumbbell Bench Press", focus: "Felső mell", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
+kk", name: "Incline Dumbbell Bench Press", focus: "Felső mell", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
       { id: "cs2", block: "Főblokk", name: "Chest Press Masina", focus: "Mell gép (+5 kg)", sets: 2, minRep: 8, maxRep: 12, step: 5.0 },
       { id: "cs3", block: "Főblokk", name: "Seated Cable Rows", focus: "Hát közép (+5 kg)", sets: 2, minRep: 8, maxRep: 12, step: 5.0 },
       { id: "cs4", block: "Főblokk", name: "Seated Dumbbell Shoulder Press", focus: "Váll", sets: 2, minRep: 8, maxRep: 10, step: 2.0 },
