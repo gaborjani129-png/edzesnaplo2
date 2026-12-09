@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Upper / Lower Edzésnapló Ultimate v7 (PWA)</title>
+  <title>Upper / Lower Edzésnapló Ultimate v7</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -58,7 +56,6 @@
     h1 {
       font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
     }
 
     .header-controls {
@@ -78,9 +75,7 @@
       font-size: 0.78rem;
     }
 
-    .week-selector label {
-      color: var(--muted);
-    }
+    .week-selector label { color: var(--muted); }
 
     .week-selector select {
       background: transparent;
@@ -116,7 +111,6 @@
       font-weight: 600;
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .day-tab.active {
@@ -144,15 +138,8 @@
       gap: 10px;
     }
 
-    .day-banner h2 {
-      font-size: 1rem;
-      color: var(--accent);
-    }
-
-    .day-banner p {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .day-banner h2 { font-size: 1rem; color: var(--accent); }
+    .day-banner p { font-size: 0.8rem; color: var(--muted); }
 
     .stats-pill {
       background: var(--bg);
@@ -163,14 +150,9 @@
       font-weight: 600;
     }
 
-    .stats-pill span {
-      color: var(--accent);
-    }
+    .stats-pill span { color: var(--accent); }
 
     .block-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       margin: 18px 0 8px 4px;
     }
 
@@ -188,18 +170,10 @@
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
-      transition: border-color 0.2s;
     }
 
-    .exercise-card.level-up {
-      border-color: var(--green);
-      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25);
-    }
-
-    .exercise-card.stagger-ready {
-      border-color: var(--amber);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
-    }
+    .exercise-card.level-up { border-color: var(--green); }
+    .exercise-card.stagger-ready { border-color: var(--amber); }
 
     .ex-header {
       display: flex;
@@ -209,27 +183,10 @@
       margin-bottom: 4px;
     }
 
-    .ex-title-area {
-      flex: 1;
-    }
-
-    .ex-name {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .ex-focus {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .ex-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .ex-title-area { flex: 1; }
+    .ex-name { font-size: 0.96rem; font-weight: 700; }
+    .ex-focus { font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; }
+    .ex-actions { display: flex; align-items: center; gap: 5px; }
 
     .icon-btn {
       background: var(--bg);
@@ -240,19 +197,6 @@
       border-radius: 6px;
       font-size: 0.78rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .icon-btn:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .icon-btn.del:hover {
-      color: var(--red);
-      border-color: var(--red);
     }
 
     .ex-meta-strip {
@@ -270,14 +214,8 @@
       margin-bottom: 10px;
     }
 
-    .ex-meta-strip strong {
-      color: #e2e8f0;
-    }
-
-    .ex-meta-strip .source-tag {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .ex-meta-strip strong { color: #e2e8f0; }
+    .ex-meta-strip .source-tag { color: var(--accent); font-weight: 700; }
 
     .badge {
       font-size: 0.7rem;
@@ -287,23 +225,9 @@
       white-space: nowrap;
     }
 
-    .badge-target {
-      background: var(--bg);
-      color: var(--accent);
-      border: 1px solid var(--border);
-    }
-
-    .badge-levelup {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-    }
-
-    .badge-stagger {
-      background: var(--amber-bg);
-      color: var(--amber);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
+    .badge-target { background: var(--bg); color: var(--accent); border: 1px solid var(--border); }
+    .badge-levelup { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge-stagger { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
 
     .copy-prev-btn {
       background: transparent;
@@ -316,16 +240,7 @@
       font-weight: 600;
     }
 
-    .copy-prev-btn.stagger {
-      color: var(--amber);
-      border-color: rgba(245, 158, 11, 0.5);
-    }
-
-    .sets-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .sets-grid { display: flex; flex-direction: column; gap: 8px; }
 
     .set-row {
       display: grid;
@@ -338,29 +253,11 @@
       border: 1px solid var(--border);
     }
 
-    .set-row.done {
-      border-color: rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.05);
-    }
+    .set-row.done { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.05); }
+    .set-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .prev-inline-hint { font-size: 0.64rem; color: var(--accent); margin-top: 2px; font-weight: 600; }
 
-    .set-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .prev-inline-hint {
-      font-size: 0.64rem;
-      color: var(--accent);
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .input-wrap { position: relative; display: flex; align-items: center; }
 
     .input-wrap input, .rpe-select {
       width: 100%;
@@ -375,15 +272,7 @@
       outline: none;
     }
 
-    .rpe-select {
-      padding: 6px 2px;
-      font-size: 0.76rem;
-      color: var(--amber);
-    }
-
-    .input-wrap input:focus, .rpe-select:focus {
-      border-color: var(--accent);
-    }
+    .rpe-select { padding: 6px 2px; font-size: 0.76rem; color: var(--amber); }
 
     .input-unit {
       position: absolute;
@@ -402,9 +291,6 @@
       color: var(--muted);
       font-size: 0.92rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .check-btn.checked {
@@ -414,25 +300,8 @@
       font-weight: 900;
     }
 
-    .set-manage-row {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .mini-link-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.72rem;
-      cursor: pointer;
-      padding: 2px 4px;
-    }
-
-    .mini-link-btn:hover {
-      color: var(--accent);
-    }
+    .set-manage-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .mini-link-btn { background: transparent; border: none; color: var(--muted); font-size: 0.72rem; cursor: pointer; padding: 2px 4px; }
 
     .note-input {
       width: 100%;
@@ -446,16 +315,8 @@
       outline: none;
     }
 
-    .note-input:focus {
-      border-style: solid;
-      border-color: var(--accent);
-    }
-
-    .levelup-banner {
+    .levelup-banner, .stagger-banner {
       margin-top: 10px;
-      background: var(--green-bg);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #86efac;
       padding: 8px 10px;
       border-radius: 8px;
       font-size: 0.78rem;
@@ -464,13 +325,293 @@
       gap: 8px;
     }
 
-    .stagger-banner {
-      margin-top: 10px;
-      background: var(--amber-bg);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fcd34d;
+    .levelup-banner { background: var(--green-bg); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; }
+    .stagger-banner { background: var(--amber-bg); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; }
+
+    .add-ex-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      background: var(--card);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dash-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .dash-card h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 10px; }
+    .chart-controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .chart-controls select {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
       padding: 8px 10px;
       border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .chart-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .chart-legend { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-top: 6px; }
+
+    .vol-compare-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .vol-day-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 6px; text-align: center; }
+    .vol-day-box .d-name { font-size: 0.72rem; color: var(--muted); }
+    .vol-day-box .d-val { font-size: 0.86rem; font-weight: 700; margin: 2px 0; }
+    .vol-day-box .d-diff { font-size: 0.7rem; font-weight: 700; }
+    .diff-pos { color: var(--green); }
+    .diff-neg { color: var(--red); }
+    .diff-neu { color: var(--muted); }
+
+    .checkin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; }
+    .checkin-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+    .checkin-box label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; }
+    .checkin-box input {
+      width: 100%;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .pr-table th, .pr-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    .pr-table th { color: var(--muted); }
+    .pr-table td:last-child, .pr-table th:last-child { text-align: right; }
+
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .action-btn {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn.primary { background: var(--accent-dark); border-color: var(--accent); }
+    .action-btn.danger { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 440px;
+    }
+    .modal-card h3 { color: var(--accent); margin-bottom: 12px; font-size: 1rem; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .form-group input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+    }
+    .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .timer-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 696px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 200;
+    }
+    .timer-display { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .timer-btns { display: flex; gap: 6px; }
+    .timer-btns button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .err-box {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1>💪 Upper / Lower Ultimate</h1>
+    <div class="header-controls">
+      <div class="unit-toggle">
+        <button class="unit-btn" id="unitBtn" onclick="toggleUnit()">kg</button>
+      </div>
+      <div class="week-selector">
+        <label for="weekSelect">Hét:</label>
+        <select id="weekSelect"></select>
+      </div>
+    </div>
+  </div>
+  <div class="day-tabs" id="dayTabs"></div>
+</header>
+
+<main id="appMain">Betöltés...</main>
+
+<div class="modal-backdrop" id="exModal">
+  <div class="modal-card">
+    <h3 id="modalTitle">Gyakorlat szerkesztése</h3>
+    <input type="hidden" id="editExId" />
+    <div class="form-group">
+      <label>Blokk neve</label>
+      <input type="text" id="editExBlock" />
+    </div>
+    <div class="form-group">
+      <label>Gyakorlat neve</label>
+      <input type="text" id="editExName" />
+    </div>
+    <div class="form-group">
+      <label>Fókusz / Megjegyzés</label>
+      <input type="text" id="editExFocus" />
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label>Sorozat (db)</label>
+        <input type="number" id="editExSets" min="1" max="10" value="3" />
+      </div>
+      <div class="form-group">
+        <label>Min Rep</label>
+        <input type="number" id="editExMinRep" min="1" max="50" value="8" />
+      </div>
+      <div class="form-group">
+        <label>Max Rep</label>
+        <input type="number" id="editExMaxRep" min="1" max="100" value="12" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Súlyemelés lépcső (kg)</label>
+      <input type="number" step="0.25" id="editExStep" value="5.0" />
+    </div>
+    <div class="btn-group" style="justify-content: flex-end;">
+      <button class="action-btn" onclick="closeExModal()">Mégse</button>
+      <button class="action-btn primary" onclick="saveExModal()">Mentés</button>
+    </div>
+  </div>
+</div>
+
+<div class="timer-bar">
+  <div>
+    <div style="font-size:0.68rem; color:var(--muted);">PIHENŐIDŐ STOPPER</div>
+    <div class="timer-display" id="timerDisplay">02:00</div>
+  </div>
+  <div class="timer-btns">
+    <button onclick="startTimer(90)">1:30</button>
+    <button onclick="startTimer(120)">2:00</button>
+    <button onclick="startTimer(180)">3:00</button>
+    <button onclick="resetTimer()" style="color:var(--red);">Stop</button>
+  </div>
+</div>
+
+<script>
+function showFatalError(msg) {
+  const m = document.getElementById("appMain");
+  if (m) {
+    m.innerHTML = '<div class="err-box">Hiba az alkalmazás indításakor:\n' + String(msg) + '</div>';
+  }
+}
+
+window.addEventListener("error", function (ev) {
+  showFatalError((ev.message || "Ismeretlen hiba") + (ev.lineno ? " (sor: " + ev.lineno + ")" : ""));
+});
+
+const DEFAULT_WORKOUT_PLAN = {
+  hetfo: {
+    tab: "Hétfő",
+    title: "Hétfő: Upper 1",
+    subtitle: "Mell, Hát & Bicepsz",
+    exercises: [
+      { id: "h1", block: "Főblokk", name: "Barbell Bench Press", focus: "Mell alap (+2.5 kg lépcső)", sets: 2, minRep: 6, maxRep: 8, step: 2.5 },
+      { id: "h2", block: "Főblokk", name: "Lat Pulldowns", focus: "Hát szélesség (+5 kg)", sets: 2, minRep: 8, maxRep: 12, step: 5.0 },
+      { id: "h3", block: "Főblokk", name: "Chest-Supported Dumbbell Row", focus: "Hát vastagság", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
+      { id: "h4", block: "Főblokk", name: "Tárogató (Dumbbell Flyes)", focus: "Mell tárogatás", sets: 3, minRep: 10, maxRep: 12, step: 2.0 },
+      { id: "h5", block: "Főblokk", name: "Overhead Dumbbell Press", focus: "Váll nyomás", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
+      { id: "h6", block: "Bicepsz & Tricepsz", name: "Incline Dumbbell Curls", focus: "Bicepsz hosszú fej", sets: 3, minRep: 8, maxRep: 10, step: 2.0 },
+      { id: "h7", block: "Bicepsz & Tricepsz", name: "Bicepsz Masina", focus: "Bicepsz rövid fej (+5 kg)", sets: 3, minRep: 8, maxRep: 12, step: 5.0 },
+      { id: "h8", block: "Bicepsz & Tricepsz", name: "JM Press", focus: "Tricepsz", sets: 3, minRep: 6, maxRep: 8, step: 2.5 },
+      { id: "h9", block: "Has-Blokk", name: "Ab Cable Crunches", focus: "Has felső (+5 kg)", sets: 3, minRep: 10, maxRep: 15, step: 5.0 },
+      { id: "h10", block: "Has-Blokk", name: "Lábemelés levegőben", focus: "Has alsó", sets: 3, minRep: 12, maxRep: 15, step: 0 },
+      { id: "h11", block: "Has-Blokk", name: "Ab Wheel Rollouts", focus: "Core", sets: 3, minRep: 10, maxRep: 12, step: 0 },
+      { id: "h12", block: "Has-Blokk", name: "Deadhang", focus: "Fogáserő", sets: 2, minRep: 30, maxRep: 45, step: 0 }
+    ]
+  },
+  kedd: {
+    tab: "Kedd",
+    title: "Kedd: Lower (Láb Nap)",
+    subtitle: "Kvadricepsz, Combhajlító, Vádli & Alkar",
+    exercises: [
+      { id: "k1", block: "Láb Főblokk", name: "Barbell Back Squat", focus: "Kvadricepsz", sets: 2, minRep: 6, maxRep: 8, step: 5.0 },
+      { id: "k2", block: "Láb Főblokk", name: "Romanian Deadlifts (RDLs)", focus: "Combhajlító / Farizom", sets: 2, minRep: 6, maxRep: 8, step: 5.0 },
+      { id: "k3", block: "Láb Főblokk", name: "Bulgarian Split Squats", focus: "Egykezes láb", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
+      { id: "k4", block: "Láb Kiegészítő", name: "Heel-Elevated Goblet Squats", focus: "Kvadricepsz", sets: 2, minRep: 10, maxRep: 12, step: 2.0 },
+      { id: "k5", block: "Láb Kiegészítő", name: "Dumbbell Hamstring Curls", focus: "Combhajlító", sets: 2, minRep: 10, maxRep: 12, step: 2.0 },
+      { id: "k6", block: "Láb Kiegészítő", name: "Standing Calf Raises", focus: "Vádli (+5 kg)", sets: 3, minRep: 10, maxRep: 15, step: 5.0 },
+      { id: "k7", block: "Láb Kiegészítő", name: "Köteles Hammer Curls", focus: "Alkar (+5 kg)", sets: 2, minRep: 8, maxRep: 12, step: 5.0 }
+    ]
+  },
+  csutortok: {
+    tab: "Csüt.",
+    title: "Csütörtök: Upper 2",
+    subtitle: "Mell, Hát, Váll & Bicepsz",
+    exercises: [
+      { id: "cs1", block: "Főblokk", name: "Incline Dumbbell Bench Press", focus: "Felső mell", sets: 2, minRep: 6, maxRep: 8, step: 2.0 },
+      { id: "cs2", block: "Főblokk", name: "Chest Press Masina", focus: "Mell gép (+5 kg)", sets: 2, minRep: 8, maxRep: 12, step: 5.0 },
+      { id: "cs3", block: "Főblokk", name: "Seated Cable Rows", focus: "Hát közép (+5 kg)", sets: 2, minRep: 8, maxRep: 12, step: 5.0 },
+      { id: "cs4", block: "Főblokk", name: "Seated Dumbbell Shoulder Press", focus: "Váll", sets: 2, minRep: 8, maxRep: 10, step: 2.0 },
+      { id: "cs5", block: "Főblokk", name: "Cable Lateral Raises", focus: "Oldalsó váll (+5 kg)", sets: 3, minRep: 10, maxRep: 15, step: 5.0 },
+      { id: "cs6", block: "Bicepsz & Tricepsz", name: "Hammer  8px;
       font-size: 0.78rem;
       display: flex;
       align-items: center;
